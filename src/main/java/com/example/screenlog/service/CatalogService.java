@@ -29,6 +29,10 @@ public class CatalogService {
                 .toList();
     }
 
+    public int catalogSize() {
+        return titleRepository.findAll().size();
+    }
+
     public MediaTitle getTitle(String id) {
         return titleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Title not found."));
