@@ -1,3 +1,10 @@
+// Tomcat may append a session ID to a redirect before it sees the session cookie.
+function expectPage(path) {
+    cy.location('pathname').should(actual => {
+        expect(actual.replace(/;jsessionid=[^/;]+$/, '')).to.equal(path);
+    });
+}
+
 const byCy = name => cy.get(`[data-cy="${name}"]`);
 const arrivalCard = () => byCy('movie-card').filter('[data-title-id="arrival"]');
 const arrivalStatus = () => byCy('watchlist-item').filter('[data-title-id="arrival"]')
@@ -12,17 +19,17 @@ describe('ScreenLog main user journey', () => {
         byCy('email-input').type(email);
         byCy('password-input').type(password, { log: false });
         byCy('register-submit').click();
-        cy.location('pathname').should('eq', '/catalog');
+        expectPage('/catalog');
         cy.contains('[role="status"]', 'Your account is ready').should('be.visible');
 
         byCy('logout-button').click();
-        cy.location('pathname').should('eq', '/login');
+        expectPage('/login');
         cy.visit('/watchlist');
-        cy.location('pathname').should('eq', '/login');
+        expectPage('/login');
         byCy('email-input').type(email);
         byCy('password-input').type(password, { log: false });
         byCy('login-submit').click();
-        cy.location('pathname').should('eq', '/catalog');
+        expectPage('/catalog');
         cy.contains('Hi, Sam').should('be.visible');
 
         byCy('search-input').type('Arrival');
@@ -53,7 +60,7 @@ describe('ScreenLog main user journey', () => {
         cy.contains('[role="status"]', 'Added to your watchlist.').should('be.visible');
         arrivalCard().find('[data-cy="add-watchlist-button"]').should('be.disabled');
         byCy('watchlist-link').click();
-        cy.location('pathname').should('eq', '/watchlist');
+        expectPage('/watchlist');
         byCy('watchlist-item').should('have.length', 1).and('contain.text', 'Arrival');
         arrivalStatus().should('have.value', 'PLAN_TO_WATCH');
         arrivalStatus().select('COMPLETED');
