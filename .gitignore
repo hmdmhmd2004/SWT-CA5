@@ -6,3 +6,14 @@ cypress/screenshots/
 .idea/
 .vscode/
 *.iml
+coverage/
+cypress/downloads/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+.env
+.env.local
+Thumbs.db
+.classpath
+.project
+.settings/
