@@ -1,6 +1,8 @@
-# ScreenLog — Software Testing Assignment Codebase
+# ScreenLog | Software Testing CA5
 
-ScreenLog is a starter codebase for a software-testing assignment. It is a small movie and TV show watchlist application.
+[گزارش تمرین پنجم](REPORT.md) · [Architecture tests](src/test/java/com/example/screenlog/architecture/ArchitectureTest.java) · [JavaScript tests](js-tests) · [Browser scenario](cypress/e2e/screenlog.cy.js)
+
+ScreenLog is a small movie and TV show watchlist application.
 
 The main application is a **single Spring Boot project**: Spring MVC handles HTTP requests, Thymeleaf renders the HTML pages, and browser-side JavaScript supports client-side behavior. A standalone React login form is included only as a fixture for React Testing Library and Snapshot Testing; it is not part of the actual page flow.
 
@@ -47,15 +49,13 @@ Run the architecture tests from the project root:
 ./mvnw test
 ```
 
-The architecture test starter file is located at:
+The architecture test file is located at:
 
 ```text
 src/test/java/com/example/screenlog/architecture/ArchitectureTest.java
 ```
 
-Complete the TODO sections to implement the required architecture rules using ArchUnit. After implementing the rules, remove the `@Disabled` annotation from the test class.
-
-The assignment focuses on architecture testing in Java. Java service unit tests are not required.
+The four rules check layer dependencies, repository names, controller placement and field injection. Commit ffaee4e contains the same rules against the original implementation.
 
 ## JavaScript and React tests
 
@@ -83,7 +83,7 @@ Run React Testing Library and Snapshot tests:
 npm run test:react
 ```
 
-JavaScript test starter files are under `js-tests/`. Jest `test.todo()` entries are placeholders, not completed tests. For Snapshot Testing, write the test and generate the initial snapshot through Jest; do not copy a pre-generated snapshot from another source.
+JavaScript test files are under `js-tests/`. Run `npm test -- --ci` to compare against the committed snapshot without writing a new reference. Review any changes before using `npm run test:react -- -u`.
 
 The React component under test is `js/react/LoginForm.jsx`.
 
@@ -103,7 +103,7 @@ To open Cypress interactively:
 npm run test:e2e:open
 ```
 
-Cypress expects the application at `http://localhost:8080`. The E2E starter spec is `cypress/e2e/screenlog.cy.js`; implement the TODO scenario there. Keep `cypress/support/e2e.js` in place because Cypress loads it before the specs.
+Cypress expects the application at `http://localhost:8080`. The E2E spec is `cypress/e2e/screenlog.cy.js`. Keep `cypress/support/e2e.js` in place because Cypress loads it before the specs.
 
 ## Application workflow
 
@@ -134,14 +134,14 @@ js/react/
   LoginForm.jsx       Standalone React component for testing practice
 
 js-tests/
-  unit/               Jest unit-test starter files
-  react/              React component and Snapshot test starter files
+  unit/               Jest unit-test files
+  react/              React component and Snapshot test files
 
 cypress/
-  e2e/                Cypress E2E starter spec
+  e2e/                Cypress E2E spec
   support/            Cypress support file (keep this directory/file)
 
-src/test/java/        JUnit and ArchUnit starter files
+src/test/java/        JUnit and ArchUnit tests
 ```
 
 ## Notes
